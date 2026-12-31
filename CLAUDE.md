@@ -564,6 +564,8 @@ Two packages are wired up but unused, so reach for them rather than adding a dep
 
 `.github/workflows/dotnet-desktop.yml`:
 
+- **Actions are pinned to a full commit SHA** with the version in a trailing comment (Semgrep rule
+  `github-actions-mutable-action-tag`). To upgrade, change both; never go back to `@v4`. Dependabot (`.github/dependabot.yml`) proposes these weekly.
 - **Every push (any branch) and PR to main:** `build` fans out over windows/ubuntu/macos
   (`fail-fast: false`) with restore → build → test. Keep the steps plain `dotnet` invocations with
   `${{ }}` expressions; PowerShell `$env:` syntax is not the default shell on Linux and macOS runners.
